@@ -55,20 +55,18 @@ The planned scoring system starts at 1,000 points. Correct placements earn 100 p
 
 Install dependencies and run the local development server:
 
-```bash
 pnpm install
 pnpm dev
-```
+
 
 Create a production build with:
 
-```bash
 pnpm build
-```
+
 
 ## GitHub Pages
 
-The repository includes a separate static build so the editable source and the deployed site stay in sync. Run `pnpm build:pages` to create `pages-dist/`. Pushing to `main` triggers the included GitHub Actions workflow, which builds and publishes the game automatically.
+The repository includes a separate static build so the editable source and the deployed site stay in sync. Run pnpm build:pages to create pages-dist/. Pushing to main triggers the included GitHub Actions workflow, which builds and publishes the game automatically.
 
 ## Assignment alignment
 
