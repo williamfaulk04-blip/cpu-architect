@@ -15,7 +15,9 @@ export type GameplayChoiceView = {
 
 export type GameplayViewModel = {
   phase: SessionState['phase'];
-  score: number;
+score: number;
+accuracy: number;
+playerRank: string;
   feedback: string;
   stageIndex: number;
   stageCount: number;
@@ -47,9 +49,24 @@ export type GameplayActions = {
 export function createGameplayViewModel(state: SessionState): GameplayViewModel {
   const stage = activeStage(state);
   const installed = stageInstalledIds(state);
+  const maxScore = 4900;
+const scorePercentage = state.score / maxScore;
+
+const playerRank =
+  scorePercentage >= .90 ? 'Master GPU Architect' :
+  scorePercentage >= .75 ? 'Senior GPU Engineer' :
+  scorePercentage >= .60 ? 'GPU Engineer' :
+  scorePercentage >= .40 ? 'Hardware Technician' :
+  'Apprentice Architect';
   return {
     phase: state.phase,
     score: state.score,
+    playerRank,
+    accuracy: state.totalAttempts === 0
+  ? 0
+  : Math.round(
+      (state.installedIds.length / state.totalAttempts) * 100
+    ),
     feedback: state.feedback,
     stageIndex: state.stageIndex,
     stageCount: GPU_STAGES.length,
