@@ -34,7 +34,7 @@ void test('correct first attempt awards placement points and bonus', () => {
   const state = sessionReducer(started, { type: 'SELECT_COMPONENT', componentId: GPU_STAGES[0].componentIds[0] });
   assert.equal(state.score, GAME_CONFIG.startingScore + GAME_CONFIG.correctPlacement + GAME_CONFIG.firstAttemptBonus);
   assert.equal(state.installedIds.length, 1);
-  assert.equal(state.attemptsForSocket, 0);
+ assert.equal(state.totalAttempts, 1);
 });
 
 void test('incorrect attempt applies a penalty and removes the first-attempt bonus', () => {
