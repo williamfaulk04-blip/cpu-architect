@@ -89,7 +89,7 @@ export default function CpuGame() {
         }
         paint(key: Key) { this.activeKey = key; this.boxes.get(key)?.setStrokeStyle(4, 0xf7c948).setFillStyle(0x172a40); this.titles.get(key)?.setText('ACTIVE SOCKET').setColor('#f7c948'); }
       }
-      game = new P.Game({ type: P.AUTO, parent: host.current, width: 920, height: 560, resolution: Math.min(window.devicePixelRatio || 1, 2), render: { antialias: true, roundPixels: true }, scene: Scene, scale: { mode: P.Scale.FIT, autoCenter: P.Scale.CENTER_BOTH } }) as Bridge; bridge.current = game;
+      game = new P.Game({ type: P.AUTO, parent: host.current, width: 920, height: 560,render: { antialias: true, roundPixels: true }, scene: Scene, scale: { mode: P.Scale.FIT, autoCenter: P.Scale.CENTER_BOTH } }) as Bridge; bridge.current = game;
     });
     return () => { active = false; game?.destroy(true); bridge.current = null; };
   }, []);

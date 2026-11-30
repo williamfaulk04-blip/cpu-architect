@@ -70,6 +70,7 @@ export type SessionState = {
   score: number;
   installedIds: GpuComponentId[];
   attemptsForSocket: number;
+totalAttempts: number;
   wrongId: GpuComponentId | null;
   feedback: string;
 };

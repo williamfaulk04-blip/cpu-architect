@@ -38,6 +38,7 @@ export function createInitialSession(): SessionState {
     score: GAME_CONFIG.startingScore,
     installedIds: [],
     attemptsForSocket: 0,
+totalAttempts: 0,
     wrongId: null,
     feedback: GPU_STAGES[0].introduction,
   };
@@ -103,6 +104,7 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       phase: score === GAME_CONFIG.failureThreshold ? 'FAILED' : 'SOCKET_ACTIVE',
       score,
       attemptsForSocket: state.attemptsForSocket + 1,
+      totalAttempts: state.totalAttempts + 1,
       wrongId: action.componentId,
       feedback: `${chosen.name} does not perform this socket’s job. ${chosen.incorrectHint} −${GAME_CONFIG.incorrectPlacement} points.`,
     };
@@ -134,6 +136,7 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
     installedIds,
     attemptsForSocket: 0,
     wrongId: null,
+    totalAttempts: state.totalAttempts + 1,
     feedback: stageComplete
       ? stage.completionMessage
       : `${chosen.name} installed. ${chosen.achievementText} ${chosen.explanation}${firstAttemptBonus ? ` First-attempt bonus: +${firstAttemptBonus}.` : ''}`,
