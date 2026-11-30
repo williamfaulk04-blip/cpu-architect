@@ -164,10 +164,6 @@ const shuffledChoices = [...props.choices].sort(
   })`,
 }}>
       <header className="assembly-header">
-        <div className="assembly-score">
-  <span>SCORE</span>
-  <strong>{props.score.toLocaleString()}</strong>
-</div>
             <span>GPU completion <strong>{Math.round(props.installedTotal / Math.max(1, props.totalComponentCount) * 100)}%</strong></span>
             <small>{props.installedTotal} / {props.totalComponentCount} installed</small>
             <span
@@ -185,6 +181,10 @@ const shuffledChoices = [...props.choices].sort(
                 }}
               />
             </span>
+         <div className="assembly-score">
+  <span>SCORE</span>
+  <strong>{props.score.toLocaleString()}</strong>
+</div>
       </header>
 
       <main
