@@ -96,7 +96,7 @@ const COMPONENT_CONTENT: readonly ComponentContent[] = [
     stageId: 'processing-layer',
     stageOrder: 1,
     socketOrder: 5,
-    availability: 'STRETCH',
+    availability: 'MVP',
   },
   {
     id: 'texture-mapping-units',
@@ -109,7 +109,7 @@ const COMPONENT_CONTENT: readonly ComponentContent[] = [
     stageId: 'processing-layer',
     stageOrder: 1,
     socketOrder: 6,
-    availability: 'STRETCH',
+    availability: 'MVP',
   },
   {
     id: 'render-output-units',
@@ -122,7 +122,7 @@ const COMPONENT_CONTENT: readonly ComponentContent[] = [
     stageId: 'processing-layer',
     stageOrder: 1,
     socketOrder: 7,
-    availability: 'STRETCH',
+    availability: 'MVP',
   },
   {
     id: 'gpu-cache',
@@ -200,7 +200,7 @@ const COMPONENT_CONTENT: readonly ComponentContent[] = [
     stageId: 'board-hardware-layer',
     stageOrder: 2,
     socketOrder: 7,
-    availability: 'STRETCH',
+    availability: 'MVP',
   },
   {
     id: 'hdmi-port',
@@ -213,7 +213,7 @@ const COMPONENT_CONTENT: readonly ComponentContent[] = [
     stageId: 'board-hardware-layer',
     stageOrder: 2,
     socketOrder: 8,
-    availability: 'STRETCH',
+    availability: 'MVP',
   },
   {
     id: 'power-connector',
@@ -317,7 +317,7 @@ const COMPONENT_CONTENT: readonly ComponentContent[] = [
     stageId: 'cooling-layer',
     stageOrder: 3,
     socketOrder: 3,
-    availability: 'STRETCH',
+    availability: 'MVP',
   },
   {
     id: 'thermal-pads',
@@ -330,7 +330,7 @@ const COMPONENT_CONTENT: readonly ComponentContent[] = [
     stageId: 'cooling-layer',
     stageOrder: 3,
     socketOrder: 4,
-    availability: 'STRETCH',
+    availability: 'MVP',
   },
 ];
 
