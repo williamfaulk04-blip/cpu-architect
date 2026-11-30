@@ -107,7 +107,10 @@ function GpuAssembly({
   const [hint, setHint] = useState<{ title: string; message: string }>();
   const [muted, setMuted] = useState(false);
   const [flatView, setFlatView] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [boardRevision, setBoardRevision] = useState(0);
   const motion = useRef(reducedMotion);
   const canDropAt = useRef<(x: number, y: number) => boolean>(() => false);

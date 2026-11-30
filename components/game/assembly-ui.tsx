@@ -164,21 +164,23 @@ const shuffledChoices = [...props.choices].sort(
   })`,
 }}>
       <header className="assembly-header">
-        <button
-  type="button"
-  className="assembly-return-button"
-  onClick={props.onReturnToMission}
->
-  ← Return to Mission
-</button>
-        <div className="assembly-brand"><span className="assembly-brand-mark" aria-hidden="true">▦</span><div><span className="assembly-eyebrow">HARDWARE ENGINEERING LAB</span><h1>GPU Architect</h1></div></div>
-        <div className="assembly-stage"><span className="assembly-eyebrow">ASSEMBLY / 0{props.stageIndex + 1}</span><p>
- {props.stageName}
-</p>
-
-<div className="assembly-stage-steps" aria-label={`Stage ${props.stageIndex + 1} of ${props.stageCount}`}>{Array.from({ length: props.stageCount }, (_, index) => <span key={index} data-state={index < props.stageIndex ? 'complete' : index === props.stageIndex ? 'active' : 'pending'} />)}</div></div>
-        <div className="assembly-score"><span className="assembly-eyebrow">TOTAL SCORE</span><strong>{props.score.toLocaleString()}</strong></div>
-        <button type="button" aria-label="Mute audio" aria-pressed={props.muted} onClick={props.onToggleMute}>{props.muted ? 'Muted' : 'Sound on'}</button>
+            <span>GPU completion <strong>{Math.round(props.installedTotal / Math.max(1, props.totalComponentCount) * 100)}%</strong></span>
+            <small>{props.installedTotal} / {props.totalComponentCount} installed</small>
+            <span
+              className="neon-progress-track"
+              role="progressbar"
+              aria-label="GPU completion"
+              aria-valuemin={0}
+              aria-valuemax={props.totalComponentCount}
+              aria-valuenow={props.installedTotal}
+            >
+              <span
+                className="neon-progress-fill"
+                style={{
+                  width: `${props.installedTotal / Math.max(1, props.totalComponentCount) * 100}%`
+                }}
+              />
+            </span>
       </header>
 
       <main
@@ -361,20 +363,20 @@ const shuffledChoices = [...props.choices].sort(
             <span>GPU completion <strong>{Math.round(props.installedTotal / Math.max(1, props.totalComponentCount) * 100)}%</strong></span>
             <small>{props.installedTotal} / {props.totalComponentCount} installed</small>
             <span
-  className="neon-progress-track"
-  role="progressbar"
-  aria-label="GPU completion"
-  aria-valuemin={0}
-  aria-valuemax={props.totalComponentCount}
-  aria-valuenow={props.installedTotal}
->
-  <span
-    className="neon-progress-fill"
-    style={{
-      width: `${props.installedTotal / Math.max(1, props.totalComponentCount) * 100}%`
-    }}
-  />
-</span>
+              className="neon-progress-track"
+              role="progressbar"
+              aria-label="GPU completion"
+              aria-valuemin={0}
+              aria-valuemax={props.totalComponentCount}
+              aria-valuenow={props.installedTotal}
+            >
+              <span
+                className="neon-progress-fill"
+                style={{
+                  width: `${props.installedTotal / Math.max(1, props.totalComponentCount) * 100}%`
+                }}
+              />
+            </span>
           </label>
           {props.phaseAction && (
             <button type="button" className="assembly-phase-action" ref={phaseButton} disabled={phaseDisabled} onClick={props.phaseAction.run}>
