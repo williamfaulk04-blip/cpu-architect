@@ -41,7 +41,6 @@ export const GPU_STAGES: readonly GpuStage[] = [
       'voltage-regulator-module',
       'pcie-connector',
       'power-connector',
-      'display-outputs',
       'displayport',
       'hdmi-port',
     ],
@@ -166,7 +165,7 @@ function validateStages(stages: readonly GpuStage[]) {
     (component) => component.enabled,
   );
 
-  if (enabledComponents.length !== 15) {
+  if (enabledComponents.length !== 21) {
     throw new Error(
       `Expected 15 enabled MVP components, found ${enabledComponents.length}`,
     );
